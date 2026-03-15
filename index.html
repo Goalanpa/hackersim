@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacker Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-hacker">
+    <div id="theme-switcher">
+        <button onclick="setTheme('hacker')">Hacker</button>
+        <button onclick="setTheme('cmd')">CMD</button>
+        <button onclick="setTheme('powershell')">PowerShell</button>
+    </div>
+
+    <div id="terminal-container">
+        <span id="terminal">C:\Users\User&gt; </span><span id="cursor"></span>
+    </div>
+
+    <div class="access-message granted" id="access-granted">ACCESS GRANTED</div>
+    <div class="access-message denied" id="access-denied">ACCESS DENIED</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

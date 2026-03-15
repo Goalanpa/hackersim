@@ -1,0 +1,192 @@
+/* Hacker Theme (Default) */
+body.theme-hacker {
+    background-color: #050505;
+    color: #00ff41;
+    text-shadow: 0 0 5px #00ff41;
+}
+
+body.theme-hacker #cursor {
+    background-color: #00ff41;
+    box-shadow: 0 0 8px #00ff41;
+}
+
+body.theme-hacker .access-message.granted {
+    color: #00ff41;
+    border: 2px solid #00ff41;
+    box-shadow: 0 0 20px #00ff41, inset 0 0 20px #00ff41;
+    text-shadow: 0 0 10px #00ff41;
+}
+
+body.theme-hacker .access-message.denied {
+    color: #ff0000;
+    border: 2px solid #ff0000;
+    box-shadow: 0 0 20px #ff0000, inset 0 0 20px #ff0000;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+/* CRT scanline effect for hacker theme */
+body.theme-hacker::after {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 50;
+    pointer-events: none;
+}
+
+/* CMD Theme */
+body.theme-cmd {
+    background-color: #000000;
+    color: #cccccc;
+}
+
+body.theme-cmd #cursor {
+    background-color: #cccccc;
+}
+
+body.theme-cmd .access-message.granted {
+    background-color: #008000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+body.theme-cmd .access-message.denied {
+    background-color: #800000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+/* PowerShell Theme */
+body.theme-powershell {
+    background-color: #012456;
+    color: #ffffff;
+}
+
+body.theme-powershell #cursor {
+    background-color: #ffffff;
+}
+
+body.theme-powershell .access-message.granted {
+    background-color: #008000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+body.theme-powershell .access-message.denied {
+    background-color: #800000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+/* General Layout */
+body {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 18px;
+    margin: 0;
+    padding: 20px;
+    overflow-x: hidden;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+#terminal-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+#terminal {
+    white-space: pre-wrap;
+    word-break: break-all;
+    line-height: 1.4;
+}
+
+#cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1.2em;
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Access Messages */
+.access-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px 40px;
+    font-size: 36px;
+    font-weight: bold;
+    text-transform: uppercase;
+    z-index: 100;
+    display: none;
+    letter-spacing: 2px;
+}
+
+body.theme-hacker .access-message.granted {
+    background-color: rgba(5, 5, 5, 0.9);
+    animation: pulse 1s infinite alternate;
+}
+
+body.theme-hacker .access-message.denied {
+    background-color: rgba(5, 5, 5, 0.9);
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes pulse {
+    from { text-shadow: 0 0 10px #00ff41; box-shadow: 0 0 20px #00ff41, inset 0 0 20px #00ff41; }
+    to { text-shadow: 0 0 20px #00ff41; box-shadow: 0 0 40px #00ff41, inset 0 0 40px #00ff41; }
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate(-50%, -50%) translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate(-50%, -50%) translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate(-50%, -50%) translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate(-50%, -50%) translate3d(4px, 0, 0); }
+}
+
+/* Theme Switcher Defaults */
+#theme-switcher {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 100;
+    opacity: 0.1;
+    transition: opacity 0.3s;
+}
+
+#theme-switcher:hover {
+    opacity: 1;
+}
+
+#theme-switcher button {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    margin-left: 5px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+#theme-switcher button:hover {
+    background: #555;
+}
